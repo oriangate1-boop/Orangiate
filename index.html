@@ -3,7 +3,7 @@
 <meta property="og:title" content="Orangiate Streetwear – Special Edition"><meta property="og:description" content="Special edition tee. Only 50 pieces. Order now on WhatsApp."><meta property="og:image" content="assets/look-1400.webp">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍊</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" href="models/launch.glb" as="fetch" type="model/gltf-binary" crossorigin>
+<link rel="preload" href="assets/m-front.webp" as="image">
 <link rel="preload" as="image" href="assets/look-800.webp" imagesrcset="assets/look-800.webp 800w, assets/look-1400.webp 1400w" imagesizes="(max-width:900px) 66vw, 440px">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -130,9 +130,8 @@ main{opacity:0;transition:opacity .8s 1.3s}body.ready main{opacity:1}
 .btn.wide{width:100%}
 .tag{display:inline-block;background:var(--cream);color:var(--k);border:2px solid var(--k);padding:3px 10px;font:400 14px 'Anton';letter-spacing:.09em;text-transform:uppercase;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--o)}
 /* story */
-#story{height:640vh;position:relative}
+
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--k)}
-#spin{position:absolute;inset:0}#spin canvas{display:block}
 .word{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:clamp(140px,30vw,420px);line-height:.9;color:transparent;-webkit-text-stroke:2px #ff6a0040;white-space:nowrap;pointer-events:none}
 .pin::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 55%,#0006);pointer-events:none}
 .cap{position:absolute;max-width:min(400px,86vw);opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;z-index:3;background:#0b0b0d9e;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-left:4px solid var(--o);padding:20px 22px 18px}
@@ -156,7 +155,7 @@ main{opacity:0;transition:opacity .8s 1.3s}body.ready main{opacity:1}
 .media{position:sticky;top:110px}
 .stage{position:relative;height:min(72vh,640px);min-height:420px;background:var(--sbg);transition:background .01s;border:2px solid var(--k);box-shadow:10px 10px 0 var(--o),10px 10px 0 2px var(--cream);overflow:hidden;touch-action:pan-y;user-select:none}
 .giant{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);display:flex;flex-direction:column;align-items:center;font-size:clamp(90px,12vw,190px);line-height:.88;color:#ffffff26;white-space:nowrap;pointer-events:none;animation:dr 16s ease-in-out infinite alternate;transition:color .6s}.giant span:last-child{color:transparent;-webkit-text-stroke:2px #ffffff40}
-.stage{--sbg:radial-gradient(ellipse at 50% 42%,#ff9a45 0%,#ff6a00 45%,#d94d00 100%)}.stage.white .giant{color:#ff6a0026}.stage.white .giant span:last-child{-webkit-text-stroke-color:#ff6a0055}
+.stage{--sbg:radial-gradient(ellipse at 50% 42%,#ff9a45 0%,#ff6a00 45%,#d94d00 100%)}
 .wipe{position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--next);clip-path:circle(0% at var(--wx,50%) var(--wy,100%))}.wipe.go{clip-path:circle(150% at var(--wx,50%) var(--wy,100%));transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
 .tw{position:absolute;left:50%;top:50%;width:78%;height:86%;object-fit:contain;transform:translate(-50%,-50%) scale(.92);opacity:0;transition:opacity .45s,transform .6s;pointer-events:none;filter:drop-shadow(0 18px 24px #0008);z-index:1}.tw.on{opacity:1;transform:translate(-50%,-50%)}
 .soon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:var(--cream);color:var(--k);border:2px solid var(--k);padding:10px 16px;font:400 18px 'Anton';letter-spacing:.08em;text-transform:uppercase;box-shadow:5px 5px 0 var(--o);opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}.soon.on{opacity:1}
@@ -189,6 +188,33 @@ details{margin-top:18px;border:1px solid var(--line)}summary{list-style:none;cur
 details>div{padding:0 16px 14px}
 table{width:100%;border-collapse:collapse;font-weight:700;font-variant-numeric:tabular-nums}th{text-align:left;padding:8px 4px;border-bottom:2px solid var(--o);font:400 14px 'Anton';letter-spacing:.1em;text-transform:uppercase;color:#fff4e0aa}td{padding:9px 4px;border-bottom:1px solid var(--line)}tr:last-child td{border-bottom:0}
 .small{font-weight:700;font-size:14px;color:#fff4e0aa;margin:0}
+
+.slides{position:absolute;inset:0}
+.sl{position:absolute;inset:0;margin:0;background:var(--sbg);overflow:hidden;visibility:hidden;z-index:0}
+.sl.on{visibility:visible;z-index:1}.sl.in{visibility:visible;z-index:2;clip-path:circle(0% at var(--wx,90%) var(--wy,90%))}.sl.in.go{clip-path:circle(150% at var(--wx,90%) var(--wy,90%));transition:clip-path .9s cubic-bezier(.7,0,.2,1)}
+.sl img{position:absolute;pointer-events:none;-webkit-user-drag:none}
+.sl .cut{left:50%;bottom:0;height:94%;width:auto;max-width:none;transform:translateX(-50%) scale(1.04);transform-origin:50% 100%;filter:drop-shadow(0 18px 30px #5a1f0088);transition:transform 1.1s cubic-bezier(.2,.9,.2,1)}
+.sl.on .cut{transform:translateX(-50%)}
+.sl .flat{left:50%;top:50%;width:min(80%,560px);height:84%;object-fit:contain;transform:translate(-50%,-50%) scale(.9) rotate(-3deg);filter:drop-shadow(0 26px 26px #5a1f00aa);transition:transform 1.1s cubic-bezier(.2,.9,.2,1)}
+.sl.on .flat{transform:translate(-50%,-50%);animation:tfl 5s 1s ease-in-out infinite}
+@keyframes tfl{50%{translate:0 -10px}}
+.sl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;background:var(--o)}
+.sl video::-webkit-media-controls,.sl video::-webkit-media-controls-start-playback-button,.sl video::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+#next{position:absolute;right:16px;bottom:16px;z-index:5;padding:12px 18px;font-size:16px;box-shadow:4px 4px 0 var(--cream)}
+#prev{z-index:5;top:auto;bottom:16px;margin:0;left:16px}
+.pips{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;gap:6px;z-index:5}
+.pips button{width:26px;height:6px;padding:0;border:2px solid var(--k);background:#fff4e066;cursor:pointer;transition:all .3s}.pips button.on{width:44px;background:var(--k)}
+.stk{z-index:5}.stage .lchip{z-index:5}.lchip.s2{left:auto;right:18px;bottom:auto;top:62px}
+.look{background:var(--k);padding:100px 0 90px;border-bottom:1px solid var(--line)}
+.look h2{font:400 clamp(56px,9vw,128px)/.86 'Anton';text-transform:uppercase;margin:14px 0 0}.look h2 em{font-style:normal;color:var(--o)}.look .eyebrow{color:var(--o)}
+.lgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
+.lgrid figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border:2px solid var(--cream);box-shadow:6px 6px 0 var(--o);background:radial-gradient(ellipse at 50% 42%,#ff9a45,#ff6a00 45%,#d94d00)}
+.lgrid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.9,.2,1)}.lgrid figure:hover img{transform:scale(1.06)}
+.lgrid .bk img{object-fit:contain;object-position:50% 100%;padding-top:8%}
+.lgrid figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,#0b0b0de6 45%)}
+.lgrid figcaption b{display:block;font:400 26px/1 'Anton';text-transform:uppercase;margin:10px 0 4px}.lgrid figcaption i{font-style:normal;font-weight:700;font-size:13px;color:#fff4e0bb}
+@media(max-width:900px){.lgrid{grid-template-columns:1fr 1fr;gap:14px}.lgrid figcaption b{font-size:20px}.lgrid figcaption i{font-size:12px}.look{padding:70px 0 60px}
+ #next{font-size:14px;padding:10px 14px;right:12px;bottom:12px}#prev{left:12px;bottom:12px;width:40px;height:40px}.stk{left:12px;top:12px}.lchip.s1{right:12px;top:40px}.lchip.s2{display:none}.pips{top:auto;bottom:70px}}
 /* catalog */
 #soon{padding:110px 0 110px;position:relative;border-top:1px solid var(--line)}
 .sh{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
@@ -212,7 +238,7 @@ footer .big{font:400 clamp(70px,17vw,250px)/.8 'Anton';text-transform:uppercase;
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--cream);color:var(--k);z-index:70;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.9,.3,1);padding:26px 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;border-left:3px solid var(--k)}
 #drawer.open{transform:none}.dh{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--k);padding-bottom:12px}#drawer h3{margin:0;font:400 36px/1 'Anton';text-transform:uppercase}
 #close{background:none;border:2px solid var(--k);width:40px;height:40px;font:800 24px/1 'Archivo';cursor:pointer;color:var(--k)}
-.item{display:flex;gap:12px;align-items:center;border:2px solid var(--k);padding:8px;background:#ffe2b8}.item canvas{width:72px;height:90px;background:var(--o);border:2px solid var(--k)}
+.item{display:flex;gap:12px;align-items:center;border:2px solid var(--k);padding:8px;background:#ffe2b8}.item img{width:72px;height:90px;object-fit:contain;padding:6px;background:var(--o);border:2px solid var(--k)}
 .item div{flex:1;font-weight:800}.item small{font-weight:700;opacity:.7}.item button{border:2px solid var(--k);background:var(--k);color:var(--cream);width:32px;height:32px;font-weight:800;cursor:pointer}
 #tot{display:flex;justify-content:space-between;font:400 22px 'Anton';letter-spacing:.04em;text-transform:uppercase;border-top:2px solid var(--k);padding-top:12px}
 .empty{text-align:center;padding:40px 10px;font-weight:700}
@@ -240,13 +266,13 @@ footer .big{font:400 clamp(70px,17vw,250px)/.8 'Anton';text-transform:uppercase;
 <main>
 <section class="hero" id="hero" aria-label="Orangiate Drop 01">
  <div class="hband hb1" aria-hidden="true"><div><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span><span>Limited 50 pieces ✦</span></div></div>
- <div class="hband hb2" aria-hidden="true"><div><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>No restock ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>No restock ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>No restock ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>No restock ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>No restock ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>No restock ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>No restock ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>No restock ✦</span></div></div>
+ <div class="hband hb2" aria-hidden="true"><div><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>Limited edition ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>Limited edition ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>Limited edition ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>Limited edition ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>Limited edition ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>Limited edition ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>Limited edition ✦</span><span>Only 50 pieces ✦</span><span>Special edition ✦</span><span>Order now ✦</span><span>Limited edition ✦</span></div></div>
  <div class="hgrid">
   <div class="htxt"><span class="eyebrow">Special edition · Only 50 pieces</span>
    <h1><span class="hln"><span>Wear the</span></span><span class="hln"><span class="hol">good</span></span><span class="hln"><span>vibes<b class="hdot">.</b></span></span></h1>
-   <p>A heavyweight oversized special edition tee. Only 50 pieces will ever be made, and there is no restock.</p>
+   <p>A heavyweight oversized special edition tee. Only 50 pieces will ever be made.</p>
    <div class="ctas"><a class="btn o" href="#buy">Order now</a><a class="btn ghost" href="#story">See the tee</a></div>
-   <div class="hstats"><div><b>50</b><small>Pieces only</small></div><div><b>₹699</b><small>Special price</small></div><div><b>0</b><small>Restocks</small></div></div>
+   <div class="hstats"><div><b>50</b><small>Pieces only</small></div><div><b>₹699</b><small>Special price</small></div><div><b>S–XL</b><small>Sizes</small></div></div>
   </div>
   <div class="hart" id="hart">
    <div class="hpose hpL" data-d="-.6" style="--src:url(assets/mL.webp)"><img src="assets/mL.webp" width="365" height="590" alt=""></div>
@@ -255,37 +281,41 @@ footer .big{font:400 clamp(70px,17vw,250px)/.8 'Anton';text-transform:uppercase;
     <div class="hph"><img src="assets/look-800.webp" srcset="assets/look-800.webp 800w, assets/look-1400.webp 1400w" sizes="(max-width:900px) 66vw, 420px" width="1400" height="1867" fetchpriority="high" alt="Model wearing the Orangiate special edition tee"></div>
     <svg class="hring" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="cp" d="M75 75 m-58 0 a58 58 0 1 1 116 0 a58 58 0 1 1 -116 0"/></defs><text><textPath href="#cp">Limited · 50 pieces · Special ·</textPath></text></svg><span class="hringc" aria-hidden="true">🍊</span>
     <div class="hprice"><small>Only 50</small><b>₹699</b><s>₹1,199</s></div>
-    <span class="lchip c1">Limited · 50 pieces</span><span class="lchip c2">Special edition</span><span class="lchip c3">No restock</span>
+    <span class="lchip c1">Limited · 50 pieces</span><span class="lchip c2">Special edition</span><span class="lchip c3">Order now</span>
    </div>
    <svg class="hslice hs1" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ff8a1e"/><circle cx="50" cy="50" r="41" fill="#fff1d6"/><g fill="#ffa63d"><path d="M50 50L87.9 53.0A38 38 0 0 1 78.9 74.6Z"/><path d="M50 50L74.6 78.9A38 38 0 0 1 53.0 87.9Z"/><path d="M50 50L47.0 87.9A38 38 0 0 1 25.4 78.9Z"/><path d="M50 50L21.1 74.6A38 38 0 0 1 12.1 53.0Z"/><path d="M50 50L12.1 47.0A38 38 0 0 1 21.1 25.4Z"/><path d="M50 50L25.4 21.1A38 38 0 0 1 47.0 12.1Z"/><path d="M50 50L53.0 12.1A38 38 0 0 1 74.6 21.1Z"/><path d="M50 50L78.9 25.4A38 38 0 0 1 87.9 47.0Z"/></g><circle cx="50" cy="50" r="4" fill="#fff1d6"/></svg><svg class="hslice hs2" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ff8a1e"/><circle cx="50" cy="50" r="41" fill="#fff1d6"/><g fill="#ffa63d"><path d="M50 50L87.9 53.0A38 38 0 0 1 78.9 74.6Z"/><path d="M50 50L74.6 78.9A38 38 0 0 1 53.0 87.9Z"/><path d="M50 50L47.0 87.9A38 38 0 0 1 25.4 78.9Z"/><path d="M50 50L21.1 74.6A38 38 0 0 1 12.1 53.0Z"/><path d="M50 50L12.1 47.0A38 38 0 0 1 21.1 25.4Z"/><path d="M50 50L25.4 21.1A38 38 0 0 1 47.0 12.1Z"/><path d="M50 50L53.0 12.1A38 38 0 0 1 74.6 21.1Z"/><path d="M50 50L78.9 25.4A38 38 0 0 1 87.9 47.0Z"/></g><circle cx="50" cy="50" r="4" fill="#fff1d6"/></svg><svg class="hslice hs3" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#ff8a1e"/><circle cx="50" cy="50" r="41" fill="#fff1d6"/><g fill="#ffa63d"><path d="M50 50L87.9 53.0A38 38 0 0 1 78.9 74.6Z"/><path d="M50 50L74.6 78.9A38 38 0 0 1 53.0 87.9Z"/><path d="M50 50L47.0 87.9A38 38 0 0 1 25.4 78.9Z"/><path d="M50 50L21.1 74.6A38 38 0 0 1 12.1 53.0Z"/><path d="M50 50L12.1 47.0A38 38 0 0 1 21.1 25.4Z"/><path d="M50 50L25.4 21.1A38 38 0 0 1 47.0 12.1Z"/><path d="M50 50L53.0 12.1A38 38 0 0 1 74.6 21.1Z"/><path d="M50 50L78.9 25.4A38 38 0 0 1 87.9 47.0Z"/></g><circle cx="50" cy="50" r="4" fill="#fff1d6"/></svg>
   </div>
  </div>
  <div class="scrollhint" aria-hidden="true">Scroll<i></i></div>
 </section>
-<section class="launch"><div class="wrap"><div><span class="eyebrow" style="color:var(--o)">Special edition · Limited</span><h2>Only <em>50</em><br>pieces.</h2><p class="lead">A heavyweight oversized tee made in a single run of 50. When they are gone, they are gone. No restock.</p></div>
- <div><span class="cd-t">Order now · open</span><div class="lim"><b>50</b><span>Pieces in total<br><i>Special edition · No restock</i></span></div>
+<section class="launch"><div class="wrap"><div><span class="eyebrow" style="color:var(--o)">Special edition · Limited</span><h2>Only <em>50</em><br>pieces.</h2><p class="lead">A heavyweight oversized tee made in a single run of 50. When they are gone, they are gone.</p></div>
+ <div><span class="cd-t">Order now · open</span><div class="lim"><b>50</b><span>Pieces in total<br><i>Special edition · Order now</i></span></div>
  <div class="ctas"><a class="btn o" href="#buy">Order now</a><a class="btn ghost" href="#story">See the details</a></div></div></div></section>
-<div id="story"><div class="pin" id="pin"><div class="word an" id="sw">Limited</div><div id="spin"></div>
- <div class="cap c on" data-i="0"><span class="tag">Special edition</span><h3>Only 50 pieces</h3><p>One run. No restock. Scroll to look closer.</p></div>
- <div class="cap r" data-i="1"><span class="tag">Front · mid-chest</span><h3>The Orangiate mark</h3><p>Our cursive logo sits small on the chest. Nothing loud.</p></div>
- <div class="cap l" data-i="2"><span class="tag">Front · lower</span><h3>The print</h3><p>High-definition DTF artwork across the lower front.</p></div>
- <div class="cap r" data-i="3"><span class="tag">Neckline</span><h3>Thick ribbed crew</h3><p>A heavy collar that holds its shape wash after wash.</p></div>
- <div class="cap l" data-i="4"><span class="tag">Back</span><h3>Clean matte black</h3><p>No print on the back. Boxy fit with a drop shoulder.</p></div>
- <div class="cap c" data-i="5"><span class="tag">Fabric</span><h3>Heavyweight French terry</h3><p>Soft looped inside, made in India, cut oversized.</p><a class="btn" href="#buy">Get yours</a></div>
- <div class="rail" id="rail" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
- <div class="count an" aria-hidden="true"><b id="cn">01</b> / 06</div>
- <div class="hint">SCROLL</div></div></div>
+<section id="story" class="look"><div class="wrap"><div class="sh"><div><span class="eyebrow">Look closer</span><h2>Every <em>detail</em></h2></div><p>One run of 50. Heavyweight French terry, cut oversized.</p></div>
+ <div class="lgrid">
+  <figure><img src="assets/d-logo.webp" loading="lazy" width="560" height="700" alt="Orangiate cursive logo on the chest"><figcaption><span class="tag">Front · chest</span><b>The Orangiate mark</b><i>Our cursive logo sits small on the chest.</i></figcaption></figure>
+  <figure><img src="assets/d-print.webp" loading="lazy" width="560" height="700" alt="Close-up of the cracked stone and lava print"><figcaption><span class="tag">Front · lower</span><b>The print</b><i>High-definition DTF artwork across the lower front.</i></figcaption></figure>
+  <figure><img src="assets/d-sleeve.webp" loading="lazy" width="560" height="700" alt="Drop shoulder and sleeve hem"><figcaption><span class="tag">Fit</span><b>Drop shoulder</b><i>Boxy oversized cut with a heavy ribbed crew.</i></figcaption></figure>
+  <figure class="bk"><img src="assets/m-back.webp" loading="lazy" width="682" height="1500" alt="Model showing the plain black back"><figcaption><span class="tag">Back</span><b>Clean matte black</b><i>No print on the back.</i></figcaption></figure>
+ </div><div class="ctas" style="margin-top:34px"><a class="btn o" href="#buy">Get yours</a></div></div></section>
 <div class="band" aria-hidden="true"><div><span>Only 50 pieces</span><span>Special edition</span><span>Heavyweight French terry</span><span>Made in India</span><span>Only 50 pieces</span><span>Special edition</span><span>Heavyweight French terry</span><span>Made in India</span><span>Only 50 pieces</span><span>Special edition</span><span>Heavyweight French terry</span><span>Made in India</span></div></div>
 <section id="buy"><div class="wrap pdp">
- <div class="media"><div class="stage" id="stage"><div class="wipe" id="wipe"></div><div class="giant an" aria-hidden="true"><span>Limited</span><span>50 pieces</span></div><div class="floor" id="floor"></div><div id="viewer"></div>
-  <img class="tw" id="tw" alt="White special edition tee" decoding="async"><span class="tag stk" id="lab">Jet black</span>
+ <div class="media"><div class="stage" id="stage">
+  <div class="slides" id="slides">
+   <figure class="sl on" data-l="On model"><div class="giant an" aria-hidden="true"><span>Limited</span><span>50 pieces</span></div><img class="cut" src="assets/m-front.webp" width="651" height="1265" alt="Model wearing the special edition tee, front" decoding="async"></figure>
+   <figure class="sl vid" data-l="See it move"><video id="vid" muted playsinline loop preload="auto" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback noplaybackrate" poster="assets/tee-video.jpg" aria-label="Video of the special edition tee"><source src="assets/tee-video.mp4" type="video/mp4"><source src="assets/tee-video.webm" type="video/webm"></video></figure>
+   <figure class="sl" data-l="The tee"><div class="giant an" aria-hidden="true"><span>Limited</span><span>50 pieces</span></div><img class="flat" src="assets/tee-flat.webp" width="1150" height="1100" alt="The special edition tee, front" loading="lazy" decoding="async"></figure>
+   <figure class="sl" data-l="The back"><div class="giant an" aria-hidden="true"><span>Limited</span><span>50 pieces</span></div><img class="cut" src="assets/m-back.webp" width="682" height="1500" alt="Model showing the back of the tee" loading="lazy" decoding="async"></figure>
+  </div>
+  <span class="tag stk" id="lab">01 · On model</span>
   <span class="lchip s1">Only 50 pieces</span><span class="lchip s2">Limited edition</span>
-  <span class="soon" id="wsoon">White photos coming soon</span>
-  <button class="btn k" id="turn">Turn it around</button></div></div>
+  <button class="ar l" id="prev" aria-label="Previous">‹</button>
+  <div class="pips" id="pips" role="tablist" aria-label="Views"></div>
+  <button class="btn k" id="next">Next · See it move →</button></div></div>
  <div class="info"><span class="eyebrow">Special edition · Unisex</span><h2>Limited<br>50 pieces</h2><div class="live" id="live">Order now · only 50 made</div>
   <p class="sub">Heavyweight oversized special edition tee · Unisex</p>
   <div class="price"><b>₹699</b><s>MRP ₹1,199</s><span class="tag">42% off</span></div><p class="gst">+ 5% GST · you pay <b>₹733.95</b></p>
-  <div class="lbl"><span>Colour · <em id="cname" style="font-style:normal;color:var(--o)">Jet black</em></span></div><div class="sw" id="sw2"></div>
+  <div class="lbl"><span>Colour · <em style="font-style:normal;color:var(--o)">Jet black</em></span></div><div class="sw"><button class="on" style="--sc:#111" tabindex="-1" aria-label="Jet black"><i></i><span>Black</span></button></div>
   <div class="lbl"><span>Size</span><a id="sg">Size guide</a></div><div class="sizes" id="sizes"><div class="pick" id="pick"></div></div>
   <button class="btn o wide" id="add">Add to cart</button>
   <ul class="feat"><li><b>French terry</b><span>Heavyweight, soft looped inside</span></li><li><b>DTF print</b><span>High-definition artwork</span></li><li><b>Oversized</b><span>Boxy fit with a drop shoulder</span></li><li><b>Made in India</b><span>Only 50 pieces in this drop</span></li></ul>
@@ -302,88 +332,70 @@ footer .big{font:400 clamp(70px,17vw,250px)/.8 'Anton';text-transform:uppercase;
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
 <script>
-const CFG={wa:'919822010882',unit:699,gst:.05,sizes:['S','M','L','XL'],
- // Colours. To switch on White: add assets/tee-white-front.webp and assets/tee-white-back.webp (cut-out, transparent background), then set ready:true.
- colours:[{id:'black',name:'Jet black',sw:'#111',bg:'radial-gradient(ellipse at 50% 42%,#ff9a45 0%,#ff6a00 45%,#d94d00 100%)',flat:'#ff6a00',model:1,ready:true},
-          {id:'white',name:'Cloud white',sw:'#f4f1ea',bg:'radial-gradient(ellipse at 50% 42%,#3a3a42 0%,#1b1b20 55%,#0b0b0d 100%)',flat:'#1b1b20',front:'assets/tee-white-front.webp',back:'assets/tee-white-back.webp',ready:false}]};
-const M={"launch": "models/launch.glb", "d1": "models/d1.glb", "d2": "models/d2.glb", "d3": "models/d3.glb", "d4": "models/d4.glb", "d5": "models/d5.glb", "d6": "models/d6.glb", "d7": "models/d7.glb", "d8": "models/d8.glb"};
-const $=s=>document.querySelector(s);let mx=0,my=0,cart=[],size='M',prog=0,col=CFG.colours[0];try{cart=JSON.parse(localStorage.getItem('og_cart')||'[]').filter(c=>c&&c.s)}catch(e){cart=[]}
-const MOB=matchMedia('(max-width:900px)').matches||matchMedia('(pointer:coarse)').matches,DPR=Math.min(devicePixelRatio,MOB?1.5:2);
+const CFG={wa:'919822010882',unit:699,gst:.05,sizes:['S','M','L','XL'],colour:'Jet black'};
+const M={"d1":"models/d1.glb","d2":"models/d2.glb","d3":"models/d3.glb","d4":"models/d4.glb","d5":"models/d5.glb","d6":"models/d6.glb","d7":"models/d7.glb","d8":"models/d8.glb"};
+const $=s=>document.querySelector(s);let mx=0,my=0,cart=[],size='M',prog=0;try{cart=JSON.parse(localStorage.getItem('og_cart')||'[]').filter(c=>c&&c.s).map(c=>({s:c.s}))}catch(e){cart=[]}
+const MOB=matchMedia('(max-width:900px)').matches||matchMedia('(pointer:coarse)').matches;
 const setP=p=>{prog=Math.max(prog,Math.min(1,p));$('#pct').textContent=Math.round(prog*100)+'%';$('#bari').style.width=prog*100+'%'};
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
 CFG.sizes.forEach(s=>$('#sizes').insertAdjacentHTML('beforeend',`<input type="radio" name="s" id="s${s}" ${s==='M'?'checked':''}><label for="s${s}">${s}</label>`));
 const mv=()=>$('#pick').style.transform=`translateX(${CFG.sizes.indexOf(size)*100}%)`;$('#sizes').onchange=e=>{size=e.target.id.slice(1);mv()};mv();
 $('#sg').onclick=()=>{$('#guide').open=true;$('#guide').scrollIntoView({behavior:'smooth',block:'center'})};
 const pad=n=>String(n).padStart(2,'0');
-// models
-const GL=new THREE.GLTFLoader(),cache={};if(window.MeshoptDecoder)GL.setMeshoptDecoder(MeshoptDecoder);
-function load(k){return cache[k]||(cache[k]=new Promise(r=>GL.load(M[k],g=>{const o=g.scene;o.traverse(n=>{if(n.material&&n.material.map)n.material.map.anisotropy=8});const b=new THREE.Box3().setFromObject(o);o.position.sub(b.getCenter(new THREE.Vector3()));const w=new THREE.Group();w.add(o);w.scale.setScalar(1/b.getSize(new THREE.Vector3()).y);r(w)},e=>{if(k==='launch'&&e.total)setP(e.loaded/e.total*.95)},()=>r(null))))}
-const lights=s=>{s.add(new THREE.HemisphereLight(0xffffff,0x9a9a9a,1.15));const a=new THREE.DirectionalLight(0xffffff,1.9);a.position.set(1.5,2.5,5);s.add(a);const b=new THREE.DirectionalLight(0xffe2c0,.9);b.position.set(-3,-1,-4);s.add(b)};const enc=r=>{r.outputEncoding=THREE.sRGBEncoding;return r};
-Promise.race([Promise.all([load('launch'),new Promise(r=>setTimeout(r,1900))]),new Promise(r=>setTimeout(r,9000))]).then(()=>{setP(1);document.body.classList.add('ready');setTimeout(()=>$('#hero').classList.add('go'),1300)});
-const OFF=enc(new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true}));OFF.setSize(360,450);
-const OS=new THREE.Scene(),OC=new THREE.PerspectiveCamera(30,.8,.1,50);OC.position.z=2.9;lights(OS);
-function shot(m,ry,cv){OS.add(m);m.rotation.y=ry;OFF.render(OS,OC);OS.remove(m);const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(OFF.domElement,0,0,cv.width,cv.height)}
-// buy viewer
-const V={r:enc(new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true})),s:new THREE.Scene(),c:new THREE.PerspectiveCamera(30,1,.1,50),ry:0};
-V.c.position.z=2.5;lights(V.s);$('#viewer').appendChild(V.r.domElement);
-// story viewer
-const SR=enc(new THREE.WebGLRenderer({alpha:true,antialias:true})),SS=new THREE.Scene(),SC=new THREE.PerspectiveCamera(30,1,.1,50);lights(SS);$('#spin').appendChild(SR.domElement);
-function fit(){const v=$('#viewer'),p=$('#pin');V.r.setPixelRatio(DPR);V.r.setSize(v.clientWidth,v.clientHeight);V.c.aspect=v.clientWidth/v.clientHeight;V.c.updateProjectionMatrix();SR.setPixelRatio(DPR);SR.setSize(p.clientWidth,p.clientHeight);SC.aspect=p.clientWidth/p.clientHeight;SC.updateProjectionMatrix()}fit();addEventListener('resize',fit);
-let SM;load('launch').then(m=>{if(!m)return;V.m=m.clone();V.s.add(V.m);SM=m.clone();SS.add(SM);fit();cartTees()});
-// visibility (render only what is on screen)
-const vis={buy:0,story:1};new IntersectionObserver(es=>es.forEach(e=>{vis[e.target.id]=e.isIntersecting;if(e.target.id==='buy')document.body.classList.toggle('calm',e.isIntersecting)}),{rootMargin:'100px'}).observe($('#buy'));
-// colours (circle wipe from the picked swatch, like the Swatch colour stage)
-let flip=0;const ST=$('#stage'),TW=$('#tw');ST.style.setProperty('--sbg',col.bg);
-CFG.colours.forEach((c,i)=>$('#sw2').insertAdjacentHTML('beforeend',`<button data-c="${i}" class="${i?'':'on'}" aria-label="${c.name}" style="--sc:${c.sw}"><i></i><span>${c.name.split(' ')[1]||c.name}${c.ready?'':'<br><small>Coming soon</small>'}</span></button>`));
-function showTee(){const ph=!col.model;$('#viewer').style.opacity=ph?0:1;$('#floor').style.opacity=ph?0:1;
- if(ph){TW.onload=()=>{TW.classList.add('on');$('#wsoon').classList.remove('on')};TW.onerror=()=>{TW.classList.remove('on');$('#wsoon').classList.add('on');$('#viewer').style.opacity=.25};TW.src=flip?col.back:col.front}else{TW.classList.remove('on');$('#wsoon').classList.remove('on')}
- const ok=col.ready;$('#add').disabled=!ok;$('#add').textContent=ok?'Add to cart':col.name+' arriving soon'}
-$('#sw2').onclick=e=>{const b=e.target.closest('button');if(!b)return;const n=CFG.colours[+b.dataset.c];if(n===col)return;
- document.querySelectorAll('#sw2 button').forEach(x=>x.classList.toggle('on',x===b));
- const W=$('#wipe'),sr=ST.getBoundingClientRect(),br=b.getBoundingClientRect();
- W.style.setProperty('--wx',Math.min(100,Math.max(0,(br.left+br.width/2-sr.left)/sr.width*100))+'%');W.style.setProperty('--wy',Math.min(100,Math.max(0,(br.top+br.height/2-sr.top)/sr.height*100))+'%');
- W.style.setProperty('--next',n.flat);W.classList.remove('go');void W.offsetWidth;W.classList.add('go');
- col=n;$('#cname').textContent=n.name;$('#lab').textContent=n.name;ST.classList.toggle('white',n.id==='white');showTee();
- setTimeout(()=>{ST.style.setProperty('--sbg',n.bg);W.classList.remove('go')},1000)};
-$('#turn').onclick=()=>{flip=flip?0:Math.PI;$('#turn').textContent=flip?'Show the front':'Turn it around';if(!col.model)showTee()};
-// story keyframes
-const PI=Math.PI,K=[{ry:-.6,cz:3.1,ly:0,lx:0,bg:[11,11,13]},{ry:0,cz:1.35,ly:.22,lx:.3,bg:[11,11,13]},{ry:.3,cz:1.55,ly:-.22,lx:-.32,bg:[110,34,0]},{ry:-.1,cz:1.25,ly:.4,lx:.3,bg:[11,11,13]},{ry:PI,cz:2.3,ly:0,lx:-.3,bg:[255,106,0]},{ry:PI*2,cz:3,ly:0,lx:0,bg:[11,11,13]}];
-const WORDS=['Limited','Orangiate','Fifty','Ribbed','Plain','Terry'];let sm=0,cur=-1,cc={cz:2.6,ly:0};const caps=[...document.querySelectorAll('.cap')],ticks=[...document.querySelectorAll('.rail i')];
-const lerp=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);
-function story(){const r=$('#story').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=Math.min(1,Math.max(0,-r.top/($('#story').offsetHeight-innerHeight)));sm+=(p-sm)*.08;
- const f=sm*(K.length-1),i=Math.min(K.length-2,Math.floor(f)),t=ease(f-i),a=K[i],b=K[i+1],wide=innerWidth>900,side=wide?1:.15;
- const cz=lerp(a.cz,b.cz,t)*(wide?1:1.18),lxv=lerp(a.lx,b.lx,t)*side,lyv=lerp(a.ly,b.ly,t)-(wide?0:.08*cz);SC.position.set(lxv,lyv,cz);SC.lookAt(lxv,lyv,0);if(SM)SM.rotation.y=lerp(a.ry,b.ry,t);
- $('#pin').style.background=`rgb(${[0,1,2].map(k=>Math.round(lerp(a.bg[k],b.bg[k],t))).join(',')})`;
- const n=Math.round(f);if(n!==cur){cur=n;caps.forEach(c=>c.classList.toggle('on',+c.dataset.i===n));ticks.forEach((x,j)=>x.classList.toggle('on',j===n));$('#sw').textContent=WORDS[n];$('#cn').textContent=pad(n+1)}
- SR.render(SS,SC)}
+// intro: wait for the hero photo and the first product photo
+{const srcs=['assets/look-800.webp','assets/m-front.webp','assets/tee-flat.webp'];let done=0;const t0=Date.now();
+ const tick=setInterval(()=>setP(Math.min(.9,(Date.now()-t0)/1900)),60);
+ const fin=()=>{clearInterval(tick);setP(1);document.body.classList.add('ready');setTimeout(()=>$('#hero').classList.add('go'),1300)};
+ Promise.race([Promise.all([...srcs.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u})),new Promise(r=>setTimeout(r,1900))]),new Promise(r=>setTimeout(r,7000))]).then(fin)}
+// product gallery: 1 model front · 2 video · 3 the tee · 4 the back
+const SL=[...document.querySelectorAll('.sl')],VID=$('#vid'),NEXT=$('#next');let cur=0,busy=0;
+SL.forEach((s,i)=>$('#pips').insertAdjacentHTML('beforeend',`<button role="tab" aria-label="${s.dataset.l}" data-i="${i}" class="${i?'':'on'}"></button>`));
+function vplay(){VID.muted=true;VID.currentTime=0;const p=VID.play();if(p&&p.catch)p.catch(()=>{})}
+function vstop(){VID.pause();try{VID.currentTime=0}catch(e){}}
+function label(){const n=(cur+1)%SL.length;NEXT.textContent=n?'Next · '+SL[n].dataset.l+' →':'Start again ↺';$('#lab').textContent=pad(cur+1)+' · '+SL[cur].dataset.l;
+ document.querySelectorAll('#pips button').forEach((b,i)=>b.classList.toggle('on',i===cur))}
+function go(n,from){n=(n+SL.length)%SL.length;if(n===cur||busy)return;busy=1;const a=SL[cur],b=SL[n],st=$('#stage').getBoundingClientRect();
+ let wx=90,wy=90;if(from){const r=from.getBoundingClientRect();wx=(r.left+r.width/2-st.left)/st.width*100;wy=(r.top+r.height/2-st.top)/st.height*100}
+ b.style.setProperty('--wx',wx+'%');b.style.setProperty('--wy',wy+'%');b.classList.add('in');void b.offsetWidth;b.classList.add('go');
+ if(b===VID.parentNode)vplay();
+ const end=()=>{a.classList.remove('on');b.classList.remove('in','go');b.classList.add('on');if(a===VID.parentNode)vstop();busy=0};
+ setTimeout(end,matchMedia('(prefers-reduced-motion:reduce)').matches?20:920);cur=n;label()}
+NEXT.onclick=()=>go(cur+1,NEXT);$('#prev').onclick=()=>go(cur-1,$('#prev'));
+$('#pips').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,b)};
+{let sx=0,sy=0;const st=$('#stage');st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ st.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+(dx<0?1:-1),dx<0?NEXT:$('#prev'))},{passive:true})}
+// pause the video when the shop is off screen, resume when back
+new IntersectionObserver(es=>es.forEach(e=>{if(SL[cur]!==VID.parentNode)return;if(e.isIntersecting){const p=VID.play();if(p&&p.catch)p.catch(()=>{})}else VID.pause()}),{threshold:.2}).observe($('#stage'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)VID.pause();else if(SL[cur]===VID.parentNode){const p=VID.play();if(p&&p.catch)p.catch(()=>{})}});
+label();
+new IntersectionObserver(es=>es.forEach(e=>document.body.classList.toggle('calm',e.isIntersecting)),{rootMargin:'100px'}).observe($('#buy'));
 // cart
-const unit=CFG.unit*(1+CFG.gst);
-const thumbs={};
-function teeShot(cid){if(thumbs[cid])return thumbs[cid];const c=CFG.colours.find(x=>x.id===cid)||CFG.colours[0];
- if(!c.model){thumbs[cid]=c.front;return c.front}if(!V.m)return '';const pz=V.c.position.clone(),pr=V.m.rotation.y;V.c.position.set(0,0,2.9);V.c.lookAt(0,0,0);V.m.rotation.y=0;V.r.render(V.s,V.c);
- const s=document.createElement('canvas');s.width=s.height=160;const d=V.r.domElement,m=Math.min(d.width,d.height);const k=m*.96;s.getContext('2d').drawImage(d,(d.width-k)/2,(d.height-k)/2,k,k,0,0,160,160);V.c.position.copy(pz);V.m.rotation.y=pr;return thumbs[cid]=s.toDataURL('image/webp',.8)}
-function cartTees(){const last=cart.slice(-3);$('#ctees').innerHTML=last.map(c=>{const u=teeShot(c.c);return u?`<img src="${u}" alt="">`:''}).join('')}
+const unit=CFG.unit*(1+CFG.gst),THUMB='assets/tee-thumb.webp';
+function cartTees(){$('#ctees').innerHTML=cart.slice(-3).map(()=>`<img src="${THUMB}" alt="">`).join('')}
 function render(){$('#cnt').textContent=cart.length;try{localStorage.setItem('og_cart',JSON.stringify(cart))}catch(e){}cartTees();
- const cn=id=>(CFG.colours.find(x=>x.id===id)||CFG.colours[0]).name;
- $('#items').innerHTML=cart.length?cart.map((c,i)=>`<div class="item"><canvas width="144" height="180" data-c></canvas><div>Special edition tee<br><small>${cn(c.c)} · Size ${c.s} · ₹${unit.toFixed(2)}</small></div><button data-i="${i}" aria-label="Remove">×</button></div>`).join(''):'<p class="empty">Your cart is empty. Pick a size and add your tee.</p>';
+ $('#items').innerHTML=cart.length?cart.map((c,i)=>`<div class="item"><img src="${THUMB}" width="72" height="90" alt=""><div>Special edition tee<br><small>${CFG.colour} · Size ${c.s} · ₹${unit.toFixed(2)}</small></div><button data-i="${i}" aria-label="Remove">×</button></div>`).join(''):'<p class="empty">Your cart is empty. Pick a size and add your tee.</p>';
  $('#tot').innerHTML=cart.length?`<span>Total with GST</span><span>₹${(unit*cart.length).toFixed(2)}</span>`:'';$('#tot').style.display=cart.length?'flex':'none';
- const lines=cart.map(c=>`• Special edition tee (only 50), ${cn(c.c)}, size ${c.s}`).join('\n'),t=`Hi Orangiate! I'd like to order:\n${lines}\nQuantity: ${cart.length}\nTotal with GST: ₹${(unit*cart.length).toFixed(2)}\n\nName:\nFull address with pincode:\nMobile number:\nPayment: cash on delivery / UPI`;
+ const lines=cart.map(c=>`• Special edition tee (only 50), ${CFG.colour}, size ${c.s}`).join('\n'),t=`Hi Orangiate! I'd like to order:\n${lines}\nQuantity: ${cart.length}\nTotal with GST: ₹${(unit*cart.length).toFixed(2)}\n\nName:\nFull address with pincode:\nMobile number:\nPayment: cash on delivery / UPI`;
  $('#wa').href=cart.length?`https://wa.me/${CFG.wa}?text=${encodeURIComponent(t)}`:'#';$('#wa').style.opacity=cart.length?1:.45;$('#wa').style.pointerEvents=cart.length?'auto':'none'}render();
-$('#add').onclick=()=>{if(!col.ready||(col.model&&!V.m)||$('#add').dataset.busy)return;$('#add').dataset.busy=1;
- const pz=V.c.position.clone();V.c.position.set(0,0,2.9);V.c.lookAt(0,0,0);V.m.rotation.y=flip;V.r.render(V.s,V.c);
- const r=$('#stage').getBoundingClientRect(),t=$('#cimg').getBoundingClientRect(),z=Math.min(380,r.width*.8,innerHeight*.6),
+$('#add').onclick=()=>{if($('#add').dataset.busy)return;$('#add').dataset.busy=1;
+ const r=$('#stage').getBoundingClientRect(),t=$('#cimg').getBoundingClientRect(),z=Math.min(340,r.width*.7,innerHeight*.5),
  cx=r.left+r.width/2,cy=Math.min(Math.max(r.top+r.height/2,z/2+100),innerHeight-z/2-20),f=new Image();
- f.src=col.model?V.r.domElement.toDataURL():(flip?col.back:col.front);V.c.position.copy(pz);f.className='fly';f.style.cssText=`left:${cx-z/2}px;top:${cy-z/2}px;width:${z}px;height:${z}px;filter:drop-shadow(0 18px 20px #0007)`;document.body.appendChild(f);
+ f.src='assets/tee-flat.webp';f.className='fly';f.style.cssText=`left:${cx-z/2}px;top:${cy-z/2}px;width:${z}px;height:${z}px;filter:drop-shadow(0 18px 20px #0007)`;document.body.appendChild(f);
  const dx=t.left+t.width*.6-cx,dy=t.top+t.height*.3-cy;
- f.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},
+ const an=f.animate([{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},
   {transform:`translate(${dx*.35}px,${dy*.35-90}px) scale(.62) rotate(-10deg)`,opacity:1,offset:.45},
-  {transform:`translate(${dx}px,${dy}px) scale(.07) rotate(14deg)`,opacity:.9}],{duration:950,easing:'cubic-bezier(.55,0,.35,1)',fill:'forwards'}).onfinish=()=>{
-  f.remove();cart.push({s:size,c:col.id});render();delete $('#add').dataset.busy;$('#add').textContent='Added ✓ Add another';setTimeout(()=>$('#add').textContent='Add to cart',1800);
-  $('#cimg').animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-4deg)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'})}};
+  {transform:`translate(${dx}px,${dy}px) scale(.07) rotate(14deg)`,opacity:.9}],{duration:950,easing:'cubic-bezier(.55,0,.35,1)',fill:'forwards'});let fd=0;const fin=()=>{if(fd)return;fd=1;
+  f.remove();cart.push({s:size});render();delete $('#add').dataset.busy;$('#add').textContent='Added ✓ Add another';setTimeout(()=>$('#add').textContent='Add to cart',1800);
+  $('#cimg').animate([{transform:'scale(1)'},{transform:'scale(1.25) rotate(-4deg)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'})};an.onfinish=fin;setTimeout(fin,1200)};
 const openD=o=>{$('#drawer').classList.toggle('open',o);$('#scrim').classList.toggle('open',o)};
 $('#cartBtn').onclick=()=>openD(true);$('#close').onclick=$('#scrim').onclick=()=>openD(false);addEventListener('keydown',e=>{if(e.key==='Escape')openD(false)});
 $('#items').onclick=e=>{if(e.target.dataset.i){cart.splice(+e.target.dataset.i,1);render()}};
-// blurred 3D catalog
+// blurred coming-soon drops (other designs, kept blurred)
+const GL=new THREE.GLTFLoader(),cache={};if(window.MeshoptDecoder)GL.setMeshoptDecoder(MeshoptDecoder);
+function load(k){return cache[k]||(cache[k]=new Promise(r=>GL.load(M[k],g=>{const o=g.scene;const b=new THREE.Box3().setFromObject(o);o.position.sub(b.getCenter(new THREE.Vector3()));const w=new THREE.Group();w.add(o);w.scale.setScalar(1/b.getSize(new THREE.Vector3()).y);r(w)},undefined,()=>r(null))))}
+const OFF=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});OFF.outputEncoding=THREE.sRGBEncoding;OFF.setSize(240,300);
+const OS=new THREE.Scene(),OC=new THREE.PerspectiveCamera(30,.8,.1,50);OC.position.z=2.9;OS.add(new THREE.HemisphereLight(0xffffff,0x9a9a9a,1.15));{const a=new THREE.DirectionalLight(0xffffff,1.9);a.position.set(1.5,2.5,5);OS.add(a)}
+function shot(m,ry,cv){OS.add(m);m.rotation.y=ry;OFF.render(OS,OC);OS.remove(m);const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(OFF.domElement,0,0,cv.width,cv.height)}
 const cards=[];for(let i=1;i<=8;i++){const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="lock"><canvas width="240" height="300"></canvas><span>Coming soon</span></div><p>Drop 0${i+1}<i>Soon</i></p>`;$('#grid').appendChild(d);const l=d.firstChild;cards.push({el:l,cv:l.firstChild,k:'d'+i,vis:0})}
 const io=new IntersectionObserver(es=>es.forEach(e=>{const c=cards.find(c=>c.el===e.target);c.vis=e.isIntersecting;if(c.vis&&!c.m)load(c.k).then(m=>c.m=m&&m.clone())}),{rootMargin:'200px'});cards.forEach(c=>io.observe(c.el));
 // snow (kept behind the camera's near range so no flake fills the screen)
@@ -395,10 +407,8 @@ const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getCo
 S.add(new THREE.Points(g,new THREE.PointsMaterial({size:.55,map:new THREE.CanvasTexture(cv),vertexColors:true,transparent:true,depthWrite:false,opacity:.9})));
 function rs(){R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}rs();addEventListener('resize',rs);
 let t=0,fr=0;(function a(){t+=.01;fr++;const p=g.attributes.position.array;for(let i=0;i<N;i++){p[i*3+1]-=sp[i];p[i*3]+=Math.sin(t+i)*.01;if(p[i*3+1]<-35)p[i*3+1]=35}g.attributes.position.needsUpdate=true;
- C.position.x+=(mx*6-C.position.x)*.05;C.position.y+=(-my*4-C.position.y)*.05;C.lookAt(0,0,0);R.render(S,C);story();
- if(V.m&&vis.buy){const q={cz:2.6,ly:0,sway:.45};if(col.model){cc.cz+=(q.cz-cc.cz)*.08;cc.ly+=(q.ly-cc.ly)*.08;V.c.position.set(0,cc.ly,cc.cz);V.c.lookAt(0,cc.ly,0);V.ry+=(flip+mx*q.sway*2-V.ry)*.07;V.m.rotation.y=V.ry;V.r.render(V.s,V.c)}}
+ C.position.x+=(mx*6-C.position.x)*.05;C.position.y+=(-my*4-C.position.y)*.05;C.lookAt(0,0,0);R.render(S,C);
  if(fr%2===0)cards.forEach(c=>{if(c.vis&&c.m)shot(c.m,t*1.5,c.cv)});
- if($('#drawer').classList.contains('open')&&cache.launch){cache.launch.then(m=>{if(m)document.querySelectorAll('[data-c]').forEach(c=>shot(m,t*2,c))})}
  requestAnimationFrame(a)})();
 // hero parallax
 {const P=$('#poster'),poses=[...document.querySelectorAll('.hpose')];let tx=0,ty=0,cx=0,cy=0;
